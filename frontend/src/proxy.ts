@@ -18,6 +18,8 @@ import { NextResponse, type NextRequest } from "next/server"
 const PUBLIC_PATHS = [
   "/",
   "/docs",
+  "/privacy", // linked from Google's OAuth consent screen; reviewers are signed out
+  "/terms",
   "/downloads/oreag-python-sdk.zip",
   "/downloads/oreag-javascript-sdk.zip",
   "/login",

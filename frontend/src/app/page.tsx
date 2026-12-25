@@ -103,6 +103,15 @@ export default async function Home() {
             pgvector and served as a grounded /v1 API for your apps and coding
             agents.
           </p>
+          {/* Google's OAuth brand review requires the home page to link the privacy policy. */}
+          <nav aria-label="Legal" className="flex gap-4 text-[11px] font-medium text-muted-foreground">
+            <Link href="/privacy" className="transition-colors hover:text-foreground">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-foreground">
+              Terms of Service
+            </Link>
+          </nav>
         </footer>
       </div>
 
