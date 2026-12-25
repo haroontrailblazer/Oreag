@@ -1,5 +1,4 @@
-import httpx
-from openai import OpenAI
+from openai import OpenAI, Timeout
 
 from .base import ProviderUnavailableError, ensure_width
 from ..services import embedding_usage
@@ -16,12 +15,13 @@ from .base import (
 # seconds, but a long non-streaming generation legitimately needs minutes
 # (Anthropic's own SDK sizes ~230s for an 8k-token budget). Streaming applies
 # `read` per delta, so a healthy stream is never cut off mid-answer.
-EMBED_TIMEOUT = httpx.Timeout(30.0, connect=5.0)
-GENERATE_TIMEOUT = httpx.Timeout(300.0, connect=5.0)
+# The SDK's own Timeout: SDKs built on httpx2 reject an httpx.Timeout.
+EMBED_TIMEOUT = Timeout(30.0, connect=5.0)
+GENERATE_TIMEOUT = Timeout(300.0, connect=5.0)
 MAX_RETRIES = 1
 
 
-def _client(api_key: str | None, timeout: httpx.Timeout) -> OpenAI:
+def _client(api_key: str | None, timeout: Timeout) -> OpenAI:
     if not api_key:
         raise ProviderUnavailableError(
             "No OpenAI API key configured. Add one in Settings → API keys "

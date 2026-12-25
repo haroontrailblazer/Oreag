@@ -1,7 +1,6 @@
 """Sarvam AI provider (chat only). Sarvam exposes an OpenAI-compatible
 chat-completions API, so we reuse the OpenAI SDK pointed at Sarvam's base URL."""
-import httpx
-from openai import OpenAI
+from openai import OpenAI, Timeout
 
 from .base import ProviderUnavailableError
 from .base import TokenUsage, stream_openai_chat, usage_from_openai
@@ -19,7 +18,7 @@ def _client(api_key: str | None) -> OpenAI:
     return OpenAI(
         api_key=api_key,
         base_url=SARVAM_BASE_URL,
-        timeout=httpx.Timeout(300.0, connect=5.0),
+        timeout=Timeout(300.0, connect=5.0),
         max_retries=1,
     )
 

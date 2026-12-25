@@ -7,7 +7,7 @@ specifics (base URL, key requirements, batch size) are injected by the
 registry.
 """
 import httpx
-from openai import OpenAI
+from openai import OpenAI, Timeout
 
 from ..config import settings
 from .base import ProviderUnavailableError, ensure_width
@@ -23,13 +23,14 @@ from .base import (
 # Bound the SDK defaults (600s, 2 retries) so a hung vendor can't pin a
 # threadpool thread for minutes. Embeddings answer in seconds; non-streaming
 # generations legitimately need minutes; `read` applies per streamed delta.
-EMBED_TIMEOUT = httpx.Timeout(30.0, connect=5.0)
-GENERATE_TIMEOUT = httpx.Timeout(300.0, connect=5.0)
+# The SDK's own Timeout: SDKs built on httpx2 reject an httpx.Timeout.
+EMBED_TIMEOUT = Timeout(30.0, connect=5.0)
+GENERATE_TIMEOUT = Timeout(300.0, connect=5.0)
 MAX_RETRIES = 1
 
 
 def _client(
-    api_key: str | None, base_url: str, provider_label: str, timeout: httpx.Timeout
+    api_key: str | None, base_url: str, provider_label: str, timeout: Timeout
 ) -> OpenAI:
     if not api_key:
         raise ProviderUnavailableError(

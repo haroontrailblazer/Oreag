@@ -22,7 +22,6 @@ def _client(api_key: str | None):
         raise ProviderUnavailableError(
             "anthropic is not installed. Run 'pip install -r requirements.txt'."
         )
-    import httpx
 
     # Bound the SDK defaults (600s, 2 retries) so a hung upstream can't pin a
     # threadpool thread for minutes; streaming applies `read` per delta. 300s
@@ -30,7 +29,7 @@ def _client(api_key: str | None):
     # a scalar timeout would also regress connect from 5s to the full value.
     return anthropic.Anthropic(
         api_key=api_key,
-        timeout=httpx.Timeout(300.0, connect=5.0),
+        timeout=anthropic.Timeout(300.0, connect=5.0),  # not httpx.Timeout: rejected by httpx2-based SDKs
         max_retries=1,
     )
 
