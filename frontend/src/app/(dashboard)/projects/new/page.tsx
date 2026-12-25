@@ -179,7 +179,9 @@ export default function NewProjectPage() {
       : (embEntry?.dimensions ?? null)
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    // my-auto centres vertically in the layout's flex column; it falls back to
+    // the top (no clipping) when the step is taller than the viewport.
+    <div className="mx-auto my-auto w-full max-w-2xl space-y-6">
       <h1 className="text-2xl font-semibold">New RAG project</h1>
 
       {step === 1 && (
